@@ -87,19 +87,19 @@ INSERT INTO Bookings (booking_id, user_id, match_id, seat_number, payment_status
 -- PART 2: SQL QUERIES
 -- =========================================================================
 
--- Query 1: Champions League - Available matches
+-- Query 1: 
 SELECT match_id, fixture, base_ticket_price
 FROM Matches
 WHERE tournament_category = 'Champions League'
   AND match_status = 'Available';
 
--- Query 2: Name starts with 'Tanvir' OR contains 'Haque'
+-- Query 2: 
 SELECT user_id, full_name, email
 FROM Users
 WHERE full_name ILIKE 'Tanvir%'
    OR full_name ILIKE '%Haque%';
 
--- Query 3: Bookings with NULL payment_status
+-- Query 3: 
 SELECT
     booking_id,
     user_id,
@@ -108,7 +108,7 @@ SELECT
 FROM Bookings
 WHERE payment_status IS NULL;
 
--- Query 4: Booking details with user name and fixture (INNER JOIN)
+-- Query 4: 
 SELECT
     b.booking_id,
     u.full_name,
@@ -118,7 +118,7 @@ FROM Bookings b
 INNER JOIN Users   u ON b.user_id  = u.user_id
 INNER JOIN Matches m ON b.match_id = m.match_id;
 
--- Query 5: All users with their bookings (LEFT JOIN)
+-- Query 5: 
 SELECT
     u.user_id,
     u.full_name,
@@ -127,14 +127,14 @@ FROM Users u
 LEFT JOIN Bookings b ON u.user_id = b.user_id
 ORDER BY u.user_id;
 
--- Query 6: Bookings above average total_cost
+-- Query 6: 
 SELECT booking_id, match_id, total_cost
 FROM Bookings
 WHERE total_cost > (
     SELECT AVG(total_cost) FROM Bookings
 );
 
--- Query 7: Top 2 matches skipping the most expensive
+-- Query 7: 
 SELECT match_id, fixture, base_ticket_price
 FROM Matches
 ORDER BY base_ticket_price DESC
